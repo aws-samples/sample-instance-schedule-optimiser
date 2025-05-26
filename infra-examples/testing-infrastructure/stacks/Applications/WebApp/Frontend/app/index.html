@@ -1,0 +1,18 @@
+<html>
+  
+  <body>
+    <h1>Welcome to our webapp</h1>
+    <div id="apiResponse">
+      <p>Contacting the backend to get a list of data</p>
+    </div>
+
+    <script>
+      (async () => {
+        const responseDiv = document.getElementById("apiResponse");
+        const result = await fetch("/api");
+        const data = await result.json();
+        responseDiv.innerHTML=`<pre>${JSON.stringify(data, null, 2)}</pre>`;
+      })()
+    </script>
+  </body>
+</html>

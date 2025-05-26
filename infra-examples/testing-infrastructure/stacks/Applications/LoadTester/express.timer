@@ -1,0 +1,11 @@
+[Unit]
+Description="Run express.service every 30 seconds relative to activation time"
+
+[Timer]
+OnBootSec=0min
+OnCalendar=*-*-* 1..16:*:00/30
+Unit=express.service
+AccuracySec=1s
+
+[Install]
+WantedBy=multi-user.target

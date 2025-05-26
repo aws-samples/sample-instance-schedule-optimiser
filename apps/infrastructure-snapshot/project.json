@@ -1,0 +1,37 @@
+{
+  "name": "infrastructure-snapshot",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/infrastructure-snapshot/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/esbuild:esbuild",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/infrastructure-snapshot",
+        "main": "apps/infrastructure-snapshot/src/index.ts",
+        "tsConfig": "apps/infrastructure-snapshot/tsconfig.lib.json",
+        "assets": ["apps/infrastructure-snapshot/*.md"],
+        "generatePackageJson": true,
+        "format": ["cjs"]
+      }
+    },
+    "create": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["pnpm tsx src/index.ts"],
+        "cwd": "apps/infrastructure-snapshot",
+        "parallel": false
+      }
+    },
+    "grant": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["pnpm tsx src/grantPermission.ts"],
+        "cwd": "apps/infrastructure-snapshot",
+        "parallel": false
+      }
+    }
+  }
+}

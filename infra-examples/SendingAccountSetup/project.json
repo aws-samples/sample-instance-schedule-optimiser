@@ -1,0 +1,37 @@
+{
+  "name": "SendingAccountSetup",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "infra-examples/SendingAccountSetup/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/esbuild:esbuild",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/infra-examples/SendingAccountSetup",
+        "main": "infra-examples/SendingAccountSetup/src/index.ts",
+        "tsConfig": "infra-examples/SendingAccountSetup/tsconfig.lib.json",
+        "assets": ["infra-examples/SendingAccountSetup/*.md"],
+        "generatePackageJson": true,
+        "format": ["cjs"]
+      }
+    },
+    "bootstrap": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cdk bootstrap",
+        "cwd": "infra-examples/SendingAccountSetup",
+        "parallel": false
+      }
+    },
+    "deploy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cdk deploy --all --require-approval never --context vpcIds={args.vpcIds} --context destinationLogBucketName={args.destinationLogBucketName} --context destinationAccountId={args.destinationAccountId} --context destinationDeliverRoleArn={args.destinationDeliverRoleArn} --context destinationDeliverStreamArn={args.destinationDeliverStreamArn}",
+        "cwd": "infra-examples/SendingAccountSetup",
+        "parallel": false
+      }
+    }
+  }
+}

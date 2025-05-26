@@ -1,0 +1,57 @@
+{
+  "name": "infra",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/infra/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "cdk": {
+      "command": "cdk",
+      "options": {
+        "cwd": "libs/infra"
+      }
+    },
+    "synth": {
+      "command": "cdk cynth",
+      "options": {
+        "cwd": "libs/infra"
+      }
+    },
+    "local-api": {
+      "command": "sam local start-api -t ./cdk.out/APIStack.template.json --skip-pull-image",
+      "options": {
+        "cwd": "libs/infra"
+      }
+    },
+    "deploy:all": {
+      "command": "cdk deploy --all --require-approval=never",
+      "options": {
+        "cwd": "libs/infra"
+      },
+      "dependsOn": [
+        {
+          "projects": ["frontend"],
+          "target": "build",
+          "params": "ignore"
+        }
+      ]
+    },
+    "deploy:watch": {
+      "command": "cdk deploy --all --require-approval=never --hotswap --watch",
+      "options": {
+        "cwd": "libs/infra"
+      }
+    },
+    "bootstrap": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cdk bootstrap",
+        "cwd": "libs/infra",
+        "parallel": false
+      }
+    },
+    "test": {
+      "executor": "@nx/vite:test"
+    }
+  }
+}

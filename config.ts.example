@@ -1,0 +1,65 @@
+import { CrossAccountConfig } from '@cost-optimiser/account-state';
+import dayjs from 'dayjs';
+import durations from 'dayjs/plugin/duration';
+dayjs.extend(durations);
+
+const s3DataBucket = 'my-super-cool-data-bucket';
+
+const config: ApplicationConfig = {
+  s3QueryOutputBucketName: s3DataBucket,
+  s3QueryOutputBucketPrefix: 'queries',
+  s3LogDataBucketName: s3DataBucket,
+  vpcFlowLogsTableName: 'vpc-flow-logs',
+  cloudtrailLogsTableName: 'cloudtrail-logs',
+  outputDirectory: 'output',
+  workgroup: 'primary', // this is the default primary workgroup name
+  catalogName: 'AwsDataCatalog', // this is the default catalog name
+  databaseName: 'account_logs',
+  ipSnapshotPath: 'ip_snapshot.json',
+  currentAccountCrossAccountRole: 'DescribeAppAccountCrossAccountRole',
+  currentAccountId: '123456789101',
+  crossAccountConfig: [
+    {
+      crossAccountRoleName: 'MonitoringAccountDescribeEnvironmentRole',
+      awsAccountId: '101987654321',
+      regions: ['ap-southeast-2'],
+    },
+    {
+      crossAccountRoleName: 'MonitoringAccountDescribeEnvironmentRole',
+      awsAccountId: '1012023034045',
+      regions: ['ap-southeast-2'],
+    },
+  ],
+  recommendations: {
+    nonUsagePeriod: dayjs.duration(1, 'hour').asSeconds(),
+    reportPeriod: dayjs.duration(1, 'week').asSeconds(),
+    bucketName: s3DataBucket,
+    prefix: 'recommendations/',
+  },
+} as const;
+
+export default config;
+
+export type ApplicationConfig = {
+  s3QueryOutputBucketName: string; //     Name of the S3 bucket to store athena query results (Required)
+  s3QueryOutputBucketPrefix: string; //   The S3 bucket prefix to store the query results to (Required)
+  s3LogDataBucketName: string; //   Name of the S3 bucket to store athena query results (Required)
+  databaseName: string; //                Name of the AWS Glue database that contains the VPC flow logs aka Name of the athena database containing the log data (Required)
+  vpcFlowLogsTableName: string; //        Name of the VPC flow logs table inside the AWS Glue database that contains the VPC flow logs (Required)
+  outputDirectory?: string; //            Output file location for report data from this current directory (default is "output")
+  catalogName: string; //                 Name of the Glue catalog containing the VPC flow logs and CloudTrail logs data. This is also know as the DataSource in Athena (Required)
+  workgroup: string; //                   Name of the workgroup to perform athena queries in (Required)
+  startTimestamp?: string; //             Start time of network traffic in "DD/MM/YYYY HH:mm:ss" format to filter VPC flow logs (default is 1 day prior to when this application is run)
+  endTimestamp?: string; //               End time of network traffic in "DD/MM/YYYY HH:mm:ss" format to filter VPC flow logs (default undefined meaning it won't add an end filter)
+  currentAccountCrossAccountRole: string; // Current account role to assume when assume cross account roles if using role chaining
+  currentAccountId: string; //            Account ID of the monitoring account
+  crossAccountConfig: CrossAccountConfig; // An array of AWS accounts and their cross account role names and regions (Required)
+  ipSnapshotPath: string; //               The full S3 path to store the snapshot containing IP addresses for each account to monitor
+  cloudtrailLogsTableName: string; //     Name of the table inside the AWS Glue database that contains the CloudTrail logs (Required)
+  recommendations: {
+    nonUsagePeriod: number; //             Duration in seconds before an application is considered as not being used
+    reportPeriod: number; //               Duration in seconds to grab records for each application to calculate recommendations, if this duration is not met then recommendations will not be made until the application meets this threshold
+    bucketName: string;
+    prefix: string;
+  };
+};

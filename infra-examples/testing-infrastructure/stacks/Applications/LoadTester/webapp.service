@@ -1,0 +1,6 @@
+[Unit]
+Description="Ping the webapp"
+
+[Service]
+ExecStart=/usr/local/bin/webapp.sh
+User=ec2-user

@@ -1,0 +1,11 @@
+{
+  "name": "@cost-optimiser/receiving-account-setup",
+  "version": "0.0.1",
+  "dependencies": {},
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "private": true,
+  "scripts": {
+    "app": "ts-node --prefer-ts-exts index.ts"
+  }
+}

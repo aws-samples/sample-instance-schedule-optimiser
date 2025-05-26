@@ -1,0 +1,37 @@
+{
+  "name": "ReceivingAccountSetup",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "infra-examples/ReceivingAccountSetup/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/esbuild:esbuild",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/infra-examples/ReceivingAccountSetup",
+        "main": "infra-examples/ReceivingAccountSetup/src/index.ts",
+        "tsConfig": "infra-examples/ReceivingAccountSetup/tsconfig.lib.json",
+        "assets": ["infra-examples/ReceivingAccountSetup/*.md"],
+        "generatePackageJson": true,
+        "format": ["cjs"]
+      }
+    },
+    "bootstrap": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cdk bootstrap",
+        "cwd": "infra-examples/ReceivingAccountSetup",
+        "parallel": false
+      }
+    },
+    "deploy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cdk deploy --all --require-approval never --context allowedAccountIds={args.allowedAccountIds}",
+        "cwd": "infra-examples/ReceivingAccountSetup",
+        "parallel": false
+      }
+    }
+  }
+}

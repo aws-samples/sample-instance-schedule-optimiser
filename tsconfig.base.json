@@ -1,0 +1,30 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": false,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "esModuleInterop": true,
+    "baseUrl": ".",
+    "paths": {
+      "@cost-optimiser/ReceivingAccountSetup": ["infra-examples/ReceivingAccountSetup/src/index.ts"],
+      "@cost-optimiser/SendingAccountSetup": ["infra-examples/SendingAccountSetup/src/index.ts"],
+      "@cost-optimiser/account-state": ["libs/account-state/src/index.ts"],
+      "@cost-optimiser/aws": ["libs/aws/src/index.ts"],
+      "@cost-optimiser/helpers": ["libs/helpers/src/index.ts"],
+      "@cost-optimiser/infra": ["libs/infra/index.ts"],
+      "@cost-optimiser/infra-app-acn": ["libs/infra-app-acn/src/index.ts"],
+      "@cost-optimiser/infrastructure-snapshot": ["apps/infrastructure-snapshot/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

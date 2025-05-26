@@ -1,0 +1,47 @@
+{
+  "name": "infra-app-acn",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/infra-app-acn/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/esbuild:esbuild",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/infra-app-acn",
+        "main": "libs/infra-app-acn/src/index.ts",
+        "tsConfig": "libs/infra-app-acn/tsconfig.lib.json",
+        "assets": ["libs/infra-app-acn/*.md"],
+        "generatePackageJson": true,
+        "format": ["cjs"]
+      }
+    },
+    "cdk": {
+      "command": "cdk",
+      "options": {
+        "cwd": "libs/infra-app-acn"
+      }
+    },
+    "synth": {
+      "command": "cdk cynth",
+      "options": {
+        "cwd": "libs/infra-app-acn"
+      }
+    },
+    "bootstrap": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cdk bootstrap",
+        "cwd": "libs/infra-app-acn",
+        "parallel": false
+      }
+    },
+    "deploy:all": {
+      "command": "cdk deploy --all --require-approval=never",
+      "options": {
+        "cwd": "libs/infra-app-acn"
+      }
+    }
+  }
+}

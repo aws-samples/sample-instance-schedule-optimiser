@@ -1,0 +1,26 @@
+{
+  "name": "instancetest",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "app": "ts-node --prefer-ts-exts index.ts",
+    "bootstrap": "pnpm cdk bootstrap",
+    "deploy:all": "pnpm cdk deploy --all --require-approval never"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@aws/pdk": "^0.23.43",
+    "aws-cdk": "^2.164.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.9",
+    "aws-cdk-lib": "^2.164.1",
+    "cdk-nag": "^2.28.150",
+    "constructs": "^10.3.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.3"
+  }
+}
