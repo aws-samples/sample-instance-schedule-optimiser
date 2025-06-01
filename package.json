@@ -43,7 +43,7 @@
     "aws-lambda": "^1.0.7",
     "cdk-nag": "^2.35.101",
     "constructs": "^10.4.2",
-    "esbuild": "^0.19.12",
+    "esbuild": "^0.25.0",
     "eslint": "~8.57.0",
     "eslint-config-prettier": "10.1.5",
     "eslint-plugin-import": "2.31.0",
